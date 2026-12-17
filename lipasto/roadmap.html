@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What’s planned for Lipasto</title>
+<meta name="description" content="Planned features and ideas for Lipasto, the photo viewer and organizer for Windows, grouped by module. Tell us which ones you want most.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<style>
+:root{--ink:#14213D;--body:#2B3A55;--muted:#3A4A66;--accent:#1E4FA3;--accent-dark:#163C7D;--line:#E3E8F0;--line2:#D3DCEA;--bg:#F6F8FB;--plus:#EAF0FA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}a:hover{color:var(--accent-dark)}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:0}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-left:24px;padding-right:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--accent);color:#fff;font-weight:600;border-radius:10px;padding:16px 28px;font-size:17px}
+.btn:hover{background:var(--accent-dark);color:#fff}
+.btn.small{padding:12px 18px;font-size:15px;border-radius:8px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:22px}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px}
+.navlinks a:not(.btn){text-decoration:none;color:var(--muted)}
+.navlinks a:not(.btn):hover{color:var(--ink)}
+.hero{padding-top:88px;padding-bottom:40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-weight:700;font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-.02em;max-width:900px}
+.lead{font-size:21px;line-height:1.5;color:var(--muted);max-width:640px}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:8px}
+.tagline{font-size:15px;color:var(--muted)}
+.shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#E4EAF4;border:1px solid var(--line2);border-radius:14px}
+.shot.big{box-shadow:0 24px 60px rgba(20,33,61,.12)}
+.caption{font-size:15px;line-height:1.5;color:var(--muted)}
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:34px;line-height:1.15}
+.prose{font-size:18px;line-height:1.65;color:var(--body)}
+.cols{display:flex;flex-wrap:wrap;gap:48px}
+.cols>*{flex:1 1 440px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:18px;font-weight:600}
+.card p{font-size:16px;line-height:1.55;color:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.checks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.45;color:var(--body)}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks svg{flex:none;margin-top:3px}
+.plus{background:var(--plus);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.plus .card{border-color:var(--line2)}
+.pill{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:#fff;border:1px solid #C9D6EC;border-radius:999px;padding:6px 14px}
+.wide{grid-column:1/-1}
+.ai{background:var(--ink);color:#fff;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.ai p{font-size:16px;line-height:1.55;color:#D5DDEB;max-width:760px}
+.ai ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px 24px;font-size:15px;line-height:1.45}
+.ai li{display:flex;flex-direction:column;gap:2px}
+.ai li b{color:#fff}.ai li span{color:#9EC2FF}
+.dark{background:var(--ink);color:#fff}
+.dark p,.dark li{color:#D5DDEB}
+.dark a{color:#9EC2FF}
+.dark ul{margin:0;padding-left:20px;font-size:16px;line-height:1.7}
+footer{border-top:1px solid var(--line);background:#fff}
+footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}
+footer .links{display:flex;flex-wrap:wrap;gap:20px}
+.later{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7A4A0B;margin-top:6px}
+.card ul{margin:2px 0 0;padding-left:20px;font-size:15px;line-height:1.55;color:var(--body)}
+.card li{margin:3px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.sec{padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chips span{font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:999px;padding:8px 14px}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="wrap">
+<a class="brand" href="./"><img src="img/lipasto.png" alt="" width="40" height="40">Lipasto</a>
+<div class="navlinks">
+<a href="./#features">Features</a>
+<a href="./#plus">Plus</a>
+<a href="/privacy">Privacy</a>
+<a class="btn small" href="https://apps.microsoft.com/detail/9NVJDBV2TGGS">Get it free</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="wrap hero" style="padding-bottom:24px">
+<p class="eyebrow">Roadmap</p>
+<h1>What’s planned for Lipasto</h1>
+<p class="lead">Everything that is being planned or built, grouped by module. These are plans, not promises: nothing here has a release date yet, and plans can change.</p>
+<div class="chips">
+<span>Optional modules, off by default</span>
+<span>Runs on your PC, no cloud, no account</span>
+<span>Preview, undo and Recycle Bin for every change</span>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:24px">
+<div class="ai" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:8px">
+<h2 style="font-size:28px;color:#fff">Want one of these sooner?</h2>
+<p>Tell me which feature you would use most. Feedback decides what gets finished first.</p>
+</div>
+<a class="btn" href="mailto:atticworkshopsoftware@gmail.com?subject=Lipasto%20feature%20request" style="background:#fff;color:var(--ink)">Send feedback</a>
+</div>
+</section>
+
+<section class="wrap sec">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2>Modules in development</h2>
+<p class="prose" style="max-width:760px">Each module is switched on separately in the settings. When a module is off, you don’t see anything of it, so Lipasto stays as simple as you want it to be.</p>
+</div>
+<div class="grid3">
+<div class="card"><h3>Photo editor</h3><p>Simple photo editing without a Photoshop learning curve. Your original stays safe.</p><ul><li>Crop and straighten, fix perspective</li><li>Levels, exposure, contrast, highlights, shadows and white balance</li><li>Curve and a color mixer for single colors</li><li>Clarity and vignette</li><li>Presets such as film looks and black-and-white with different curves</li><li>Remove objects, select one with a click</li><li>Clean up JPEG artifacts and enlarge small photos 2× or 3×</li><li>Continue editing later</li></ul></div>
+<div class="card"><h3>Search by content</h3><p>Find photos by describing them. The AI model runs on your own PC.</p><ul><li>Search with your own words, such as “red sofa”</li><li>Find similar photos</li><li>Ready-made categories: cats, dogs, screenshots, black and white…</li><li>Your own categories</li><li>Recognition of adult content, for a safe mode</li></ul></div>
+<div class="card"><h3>Cull</h3><p>Go through big piles of photos fast and keep only the good ones.</p><ul><li>Quick cleanup, one key per photo</li><li>Compare photos side by side</li><li>Series of similar shots grouped together</li><li>Star ratings, also written into the files</li></ul><p class="later">Considering</p><ul><li>Pick the best from a series, blur hint, focus highlight</li></ul></div>
+<div class="card"><h3>Duplicates</h3><p>Find copies that waste space and slow down browsing.</p><ul><li>Exact copies, also under different names</li><li>Near duplicates: resized or re-saved JPEGs</li><li>Shown side by side; removal only through a preview, to the Recycle Bin</li></ul></div>
+<div class="card"><h3>Dates</h3><p>Fix photos whose date is missing or wrong.</p><ul><li>Set a date, also an imprecise one (“summer 1998”)</li><li>Shift the time of many photos at once (wrong camera clock)</li><li>Guessed dates are marked so you can check them</li></ul><p class="later">Planned</p><ul><li>Dates from Google Takeout files</li></ul></div>
+<div class="card"><h3>Filters</h3><p>Show only the photos you are looking for.</p><ul><li>Black and white</li><li>Portrait, landscape and panorama</li><li>Date range</li></ul><p class="later">Planned</p><ul><li>File type, size, pixel art and sprites, animated GIFs</li></ul></div>
+<div class="card"><h3>Folder tools</h3><p>Tidy up whole folders. Every change is shown first and can be undone.</p><ul><li>Merge subfolders, for example the days of a trip</li><li>Clean up names: “ (1)”, “ - Copy”, “_large” and random hash names</li></ul><p class="later">Considering</p><ul><li>Fix wrong file extensions</li><li>Rename by pattern, such as 2026-12-16_001.jpg</li><li>Split into year or month folders, or into chunks of N photos</li><li>Flatten subfolders, remove empty folders</li><li>Separate screenshots, videos and RAW files</li><li>Keep sidecar files (.xmp, .aae, .json) with their photos</li><li>Find tiny images such as icons and thumbnails</li></ul></div>
+<div class="card"><h3>Workflow</h3><p>For sorting lots of saved images into projects, such as a renovation.</p><ul><li>Mark folders with colors, then send a photo to the nearest folder of that color with one key</li><li>Reject and Archive into the nearest Rejected and Archived folders</li><li>Keep folders that are never emptied by accident</li><li>Draft folders for alternative plans</li></ul></div>
+<div class="card"><h3>Virtual folders</h3><p>Collect photos from different folders without moving or copying them.</p><p class="later">Planned</p><ul><li>Subfolders inside virtual folders</li></ul></div>
+<div class="card"><h3>Camera import</h3><p>Import from a camera or phone connected by USB, even one without a drive letter.</p><ul><li>Remembers what has already been imported</li><li>Choose the folder the photos go to</li></ul></div>
+<div class="card"><h3>Share</h3><p>Get photos ready to send.</p><ul><li>Save smaller copies without location and other personal details</li><li>Save many photos as one zip file</li></ul></div>
+<div class="card"><h3>Search the web</h3><p>Find out where an image comes from.</p><ul><li>Google Lens, Bing, TinEye and Yandex</li><li>The image is made smaller and its metadata removed before sending</li></ul></div>
+</div>
+</section>
+
+<section class="plus">
+<div class="wrap sec">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2>Ideas being considered</h2>
+<p class="prose" style="max-width:760px">Not started yet. Whether these get made depends a lot on what users ask for.</p>
+</div>
+<div class="grid3">
+<div class="card"><h3>Film rolls</h3><p>For film photographers: mark a folder as a roll.</p><ul><li>Camera, film, ISO, lab and date written into every scan at once</li><li>Quick picks from cameras and films you have used before</li><li>Browse by camera and by film</li></ul></div>
+<div class="card"><h3>Data export</h3><p>Your ratings, dates and tags are never locked into Lipasto.</p><ul><li>Export as CSV, JSON or XMP</li><li>The format is documented, so other programs can read it</li></ul></div>
+<div class="card"><h3>Inbox</h3><p>One place for new photos from Downloads, a phone or a memory card, ready to be sorted.</p></div>
+<div class="card"><h3>Projects</h3><p>Groups of tabs you can save and open again together.</p></div>
+<div class="card"><h3>Map view</h3><p>See where photos were taken and open the photos of one place. No account needed.</p></div>
+<div class="card"><h3>Google Takeout import</h3><p>Bring a Google Photos export into folders with the right dates.</p></div>
+<div class="card"><h3>Captions and tags</h3><p>Written into the files themselves, not only into Lipasto’s own database.</p></div>
+<div class="card"><h3>Image source and AI prompts</h3><p>Show where a saved web image was downloaded from, and the prompt of an AI-generated image.</p></div>
+<div class="card"><h3>Original and edited together</h3><p>Keep the original and its edited versions side by side as one item.</p></div>
+<div class="card"><h3>Backup check</h3><p>Check that photos really are safe in the backup before they are moved away.</p></div>
+<div class="card"><h3>Safe mode</h3><p>Private folders and adult content hidden when other people look at the screen.</p></div>
+<div class="card"><h3>Videos</h3><p>Videos shown as tiles and moved together with the photos. Still being considered.</p></div>
+</div>
+</div>
+</section>
+
+<section id="feedback" class="wrap sec">
+<div class="card" style="padding:32px;gap:12px">
+<h2 style="font-size:30px">Feedback</h2>
+<p class="prose" style="max-width:760px">Is there a feature here you would really like to have, or something missing from this list? Let me know. Tell me which feature you mean and how you would use it: that helps the most.</p>
+<a href="mailto:atticworkshopsoftware@gmail.com?subject=Lipasto%20feature%20request" style="align-self:flex-start;font-weight:600;font-size:16px;padding:12px 0">Send feedback →</a>
+<p style="font-size:15px;color:var(--muted)">atticworkshopsoftware@gmail.com</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Attic Workshop · Updated 17 December 2026</span>
+<div class="links">
+<a href="./">Lipasto</a>
+<a href="/privacy">Privacy policy</a>
+<a href="/">Attic Workshop</a>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
